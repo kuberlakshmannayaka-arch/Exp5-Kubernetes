@@ -1,0 +1,14 @@
+docker build -t kd .
+docker run -d --name kd-test -p 9092:8080 kd
+
+kubectl apply -f deployment.yml
+kubectl get deployments
+kubectl get pods
+kubectl apply -f service.yml
+
+kubectl port-forward service/kd 30089:80
+
+kubectl scale deployment kd --replicas=5
+kubectl get pods
+kubectl scale deployment kd --replicas=2
+kubectl get pods
