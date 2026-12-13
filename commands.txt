@@ -12,3 +12,10 @@ kubectl scale deployment kd --replicas=5
 kubectl get pods
 kubectl scale deployment kd --replicas=2
 kubectl get pods
+kubectl delete pod <imagename_OF_newly_created_pods>
+kubectl get endpoints <imagename>
+kubectl describe service kd
+
+kubectl delete service kd
+kubectl delete deployment kd
+docker rm -f kd-test
