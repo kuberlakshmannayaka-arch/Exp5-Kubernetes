@@ -1,5 +1,6 @@
 docker build -t kd .
 docker run -d --name kd-test -p 9092:8080 kd
+(open localhost:9092 in chrome)
 
 kubectl apply -f deployment.yml
 kubectl get deployments
@@ -7,6 +8,7 @@ kubectl get pods
 kubectl apply -f service.yml
 
 kubectl port-forward service/kd 30089:80
+(If you see Forwarding message DO NOT PANIC open localhost:30089 in chrome)
 
 kubectl scale deployment kd --replicas=5
 kubectl get pods
