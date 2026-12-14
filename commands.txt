@@ -8,7 +8,7 @@ kubectl get pods
 kubectl apply -f service.yml
 
 kubectl port-forward service/kd 30089:80
-(If you see Forwarding message DO NOT PANIC open localhost:30089 in chrome)
+(If you see Forwarding message DO NOT PANIC open localhost:30089 in chrome, you should see your html file getting reflected)
 
 kubectl scale deployment kd --replicas=5
 kubectl get pods
